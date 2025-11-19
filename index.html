@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="output.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Frontend Mentor | Article preview component</title>
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body class="bg-[hsl(210,46%,95%)] font-[Manrope]">
+    <main class="max-w-3xl mx-auto h-screen grid place-content-center">
+      <section class="flex flex-col lg:flex-row bg-white rounded-lg mx-5">
+        <div class="w-full h-full rounded-t-lg">
+          <img
+            class="w-full h-full object-cover rounded-t-lg lg:rounded-t-none lg:rounded-l-lg object-left"
+            src="images/drawers.jpg"
+            alt=""
+          />
+        </div>
+        <div class="relative lg:ml-2">
+          <div class="p-8 space-y-4">
+            <h1
+              class="text-[hsl(217,19%,35%)] font-bold lg:text-xl tracking-wide"
+            >
+              Shift the overall look and feel by adding these wonderful touches
+              to furniture in your home
+            </h1>
+            <p
+              class="text-[13px] text-[hsl(214,17%,51%)] font-medium tracking-wide"
+            >
+              Ever been in a room and felt like something was missing? Perhaps
+              it felt slightly bare and uninviting. I’ve got some simple tips to
+              help you make any room feel complete.
+            </p>
+            <div class="flex items-center justify-between relative">
+              <div class="flex items-center gap-3">
+                <img
+                  class="rounded-full size-10"
+                  src="images/avatar-michelle.jpg"
+                  alt=""
+                />
+                <div>
+                  <h4
+                    class="text-[hsl(217,19%,35%)] font-bold text-[13px] tracking-wide"
+                  >
+                    Michelle Appleton
+                  </h4>
+                  <p class="text-[13px] text-[hsl(214,17%,51%)] font-medium">
+                    28 Jun 2020
+                  </p>
+                </div>
+              </div>
+              <div>
+                <!-- button -->
+                <div
+                  onclick="changeBg()"
+                  id="share"
+                  class="bg-[hsl(210,46%,95%)] rounded-full aspect-square p-2 cursor-pointer"
+                >
+                  <img
+                    id="shareIcon"
+                    class=""
+                    src="images/icon-share.svg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- share -->
+          <div
+            id="shareMenu"
+            class="hidden absolute z-50 inset-0 top-[77%] lg:top-[45%] lg:left-64 h-fit"
+          >
+            <div
+              class="flex justify-between lg:justify-normal items-center bg-[hsl(217,19%,35%)] px-8 py-5 rounded-b-lg lg:rounded-xl lg:w-max"
+            >
+              <div class="flex gap-5">
+                <h1
+                  class="text-[hsl(214,17%,51%)] tracking-[0.3em] text-sm font-medium"
+                >
+                  SHARE
+                </h1>
+                <img src="images/icon-facebook.svg" alt="" />
+                <img src="images/icon-twitter.svg" alt="" />
+                <img src="images/icon-pinterest.svg" alt="" />
+              </div>
+              <div
+                onclick="changeBg()"
+                class="lg:hidden bg-[hsl(214,17%,51%)] rounded-full aspect-square p-2"
+              >
+                <img
+                  class="filter-[brightness(0)_saturate(100%)_invert(100%)_sepia(6%)_saturate(0%)_hue-rotate(149deg)_brightness(109%)_contrast(101%)]"
+                  src="images/icon-share.svg"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!--  -->
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Your Name Here</a>.
+    </div>
+    <script>
+      function changeBg() {
+        const share = document.getElementById("share");
+        const icon = document.getElementById("shareIcon");
+        const shareMenu = document.getElementById("shareMenu");
+
+        // Toggle share menu
+        shareMenu.classList.toggle("hidden");
+
+        // Toggle background color
+        share.classList.toggle("bg-[hsl(210,46%,95%)]");
+        share.classList.toggle("bg-[hsl(214,17%,51%)]"); // darker bg for active
+
+        icon.classList.toggle(
+          "[filter:brightness(0)_saturate(100%)_invert(100%)_sepia(6%)_saturate(0%)_hue-rotate(149deg)_brightness(109%)_contrast(101%)]"
+        );
+      }
+    </script>
+  </body>
+</html>
